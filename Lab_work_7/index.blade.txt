@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload</title>
+</head>
+<body>
+
+    <h2>Image Upload System</h2>
+
+    @if(session('success'))
+        <p style="color:green">
+            {{ session('success') }}
+        </p>
+    @endif
+
+    <form action="{{ route('uploads.store') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        @csrf
+
+        <input type="file" name="image" required>
+
+        <button type="submit">Upload Image</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Uploaded Images</h2>
+
+    @foreach($uploads as $upload)
+
+        <div>
+            <img src="{{ asset('storage/'.$upload->image_path) }}"
+                 width="150">
+
+            <p>Status: {{ $upload->status }}</p>
+
+            <p>
+                Width: {{ $upload->width ?? 'Pending' }}
+            </p>
+
+            <p>
+                Height: {{ $upload->height ?? 'Pending' }}
+            </p>
+        </div>
+
+        <hr>
+
+    @endforeach
+
+</body>
+</html>
+
